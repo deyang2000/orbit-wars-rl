@@ -1,0 +1,51 @@
+{
+  "num_transitions": 11765,
+  "num_episodes": 5,
+  "agents": [
+    "random",
+    "structured_baseline"
+  ],
+  "agent_wins": {
+    "structured_baseline": 5
+  },
+  "agent_games": {
+    "random": 5,
+    "structured_baseline": 5
+  },
+  "win_rates": {
+    "random": 0.0,
+    "structured_baseline": 1.0
+  },
+  "avg_game_length": 164.6,
+  "action_distribution": {
+    "expand": {
+      "structured_baseline": 1948
+    },
+    "attack": {
+      "structured_baseline": 162
+    },
+    "reinforce": {
+      "structured_baseline": 1247
+    },
+    "no_op": {
+      "random": 823,
+      "structured_baseline": 7303
+    },
+    "invalid": {},
+    "unknown": {
+      "structured_baseline": 282
+    }
+  },
+  "invalid_rates": {
+    "random": {
+      "total_actions": 823,
+      "invalid_actions": 0,
+      "invalid_rate": 0.0
+    },
+    "structured_baseline": {
+      "total_actions": 10942,
+      "invalid_actions": 282,
+      "invalid_rate": 0.0258
+    }
+  }
+}

@@ -1,0 +1,5 @@
+,heuristic_agent,ow_proto_agent,random,structured_baseline
+heuristic_agent,-,0.0%,100.0%,100.0%
+ow_proto_agent,100.0%,-,100.0%,100.0%
+random,0.0%,0.0%,-,0.0%
+structured_baseline,0.0%,0.0%,100.0%,-

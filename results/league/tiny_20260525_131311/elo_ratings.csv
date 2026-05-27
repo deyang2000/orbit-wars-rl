@@ -1,0 +1,5 @@
+agent,elo
+ow_proto_agent,1278.8
+heuristic_agent,1233.0
+structured_baseline,1176.6
+random,1111.6

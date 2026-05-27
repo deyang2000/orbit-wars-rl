@@ -1,0 +1,6 @@
+episode,seed,opponent,outcome,p0_reward,p1_reward,steps
+0,100,random,win,1.0,-1.0,197
+1,101,random,win,1.0,-1.0,126
+2,102,random,win,1.0,-1.0,181
+3,103,random,win,1.0,-1.0,100
+4,104,random,win,1.0,-1.0,174

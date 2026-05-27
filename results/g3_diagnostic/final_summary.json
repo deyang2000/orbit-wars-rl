@@ -1,0 +1,16 @@
+{
+  "marco_dg_v3": {
+    "W": 1,
+    "L": 7,
+    "D": 0,
+    "wr": 0.125,
+    "invalid": 0
+  },
+  "launch_safety": {
+    "W": 0,
+    "L": 8,
+    "D": 0,
+    "wr": 0.0,
+    "invalid": 0
+  }
+}

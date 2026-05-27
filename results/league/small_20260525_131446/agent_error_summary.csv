@@ -1,0 +1,7 @@
+agent,games,crashes,crash_rate,unique_error_messages
+domination_agent,25,0,0.000,
+heuristic_agent,25,0,0.000,
+ow_proto_agent,25,0,0.000,
+random,25,0,0.000,
+robust_agent,25,0,0.000,
+structured_baseline,25,0,0.000,

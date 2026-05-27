@@ -1,0 +1,215 @@
+{
+  "best_val_acc": 0.10080645161290322,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": Infinity,
+      "train_acc": 0.0615,
+      "val_loss": Infinity,
+      "val_acc": 0.0444
+    },
+    {
+      "epoch": 2,
+      "train_loss": Infinity,
+      "train_acc": 0.0719,
+      "val_loss": Infinity,
+      "val_acc": 0.0605
+    },
+    {
+      "epoch": 3,
+      "train_loss": Infinity,
+      "train_acc": 0.1094,
+      "val_loss": Infinity,
+      "val_acc": 0.0927
+    },
+    {
+      "epoch": 4,
+      "train_loss": Infinity,
+      "train_acc": 0.1198,
+      "val_loss": Infinity,
+      "val_acc": 0.0887
+    },
+    {
+      "epoch": 5,
+      "train_loss": Infinity,
+      "train_acc": 0.1177,
+      "val_loss": Infinity,
+      "val_acc": 0.0887
+    },
+    {
+      "epoch": 6,
+      "train_loss": Infinity,
+      "train_acc": 0.126,
+      "val_loss": Infinity,
+      "val_acc": 0.0927
+    },
+    {
+      "epoch": 7,
+      "train_loss": Infinity,
+      "train_acc": 0.1187,
+      "val_loss": Infinity,
+      "val_acc": 0.0927
+    },
+    {
+      "epoch": 8,
+      "train_loss": Infinity,
+      "train_acc": 0.1031,
+      "val_loss": Infinity,
+      "val_acc": 0.0847
+    },
+    {
+      "epoch": 9,
+      "train_loss": Infinity,
+      "train_acc": 0.1073,
+      "val_loss": Infinity,
+      "val_acc": 0.0766
+    },
+    {
+      "epoch": 10,
+      "train_loss": Infinity,
+      "train_acc": 0.0781,
+      "val_loss": Infinity,
+      "val_acc": 0.0766
+    },
+    {
+      "epoch": 11,
+      "train_loss": Infinity,
+      "train_acc": 0.0885,
+      "val_loss": Infinity,
+      "val_acc": 0.1008
+    },
+    {
+      "epoch": 12,
+      "train_loss": Infinity,
+      "train_acc": 0.1,
+      "val_loss": Infinity,
+      "val_acc": 0.0927
+    },
+    {
+      "epoch": 13,
+      "train_loss": Infinity,
+      "train_acc": 0.0896,
+      "val_loss": Infinity,
+      "val_acc": 0.0403
+    },
+    {
+      "epoch": 14,
+      "train_loss": Infinity,
+      "train_acc": 0.0833,
+      "val_loss": Infinity,
+      "val_acc": 0.0968
+    },
+    {
+      "epoch": 15,
+      "train_loss": Infinity,
+      "train_acc": 0.0844,
+      "val_loss": Infinity,
+      "val_acc": 0.0685
+    },
+    {
+      "epoch": 16,
+      "train_loss": Infinity,
+      "train_acc": 0.0677,
+      "val_loss": Infinity,
+      "val_acc": 0.0766
+    },
+    {
+      "epoch": 17,
+      "train_loss": Infinity,
+      "train_acc": 0.0948,
+      "val_loss": Infinity,
+      "val_acc": 0.0766
+    },
+    {
+      "epoch": 18,
+      "train_loss": Infinity,
+      "train_acc": 0.0813,
+      "val_loss": Infinity,
+      "val_acc": 0.0806
+    },
+    {
+      "epoch": 19,
+      "train_loss": Infinity,
+      "train_acc": 0.0771,
+      "val_loss": Infinity,
+      "val_acc": 0.0685
+    },
+    {
+      "epoch": 20,
+      "train_loss": Infinity,
+      "train_acc": 0.0917,
+      "val_loss": Infinity,
+      "val_acc": 0.0685
+    },
+    {
+      "epoch": 21,
+      "train_loss": Infinity,
+      "train_acc": 0.0896,
+      "val_loss": Infinity,
+      "val_acc": 0.0847
+    },
+    {
+      "epoch": 22,
+      "train_loss": Infinity,
+      "train_acc": 0.0958,
+      "val_loss": Infinity,
+      "val_acc": 0.0847
+    },
+    {
+      "epoch": 23,
+      "train_loss": Infinity,
+      "train_acc": 0.0896,
+      "val_loss": Infinity,
+      "val_acc": 0.0766
+    },
+    {
+      "epoch": 24,
+      "train_loss": Infinity,
+      "train_acc": 0.0813,
+      "val_loss": Infinity,
+      "val_acc": 0.0403
+    },
+    {
+      "epoch": 25,
+      "train_loss": Infinity,
+      "train_acc": 0.0917,
+      "val_loss": Infinity,
+      "val_acc": 0.0685
+    },
+    {
+      "epoch": 26,
+      "train_loss": Infinity,
+      "train_acc": 0.0698,
+      "val_loss": Infinity,
+      "val_acc": 0.0726
+    },
+    {
+      "epoch": 27,
+      "train_loss": Infinity,
+      "train_acc": 0.0885,
+      "val_loss": Infinity,
+      "val_acc": 0.0726
+    },
+    {
+      "epoch": 28,
+      "train_loss": Infinity,
+      "train_acc": 0.0833,
+      "val_loss": Infinity,
+      "val_acc": 0.0766
+    },
+    {
+      "epoch": 29,
+      "train_loss": Infinity,
+      "train_acc": 0.0875,
+      "val_loss": Infinity,
+      "val_acc": 0.0685
+    },
+    {
+      "epoch": 30,
+      "train_loss": Infinity,
+      "train_acc": 0.0917,
+      "val_loss": Infinity,
+      "val_acc": 0.0685
+    }
+  ]
+}

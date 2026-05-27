@@ -1,0 +1,12 @@
+{
+  "timestamp": "20260525_111737",
+  "total_episodes": 3,
+  "completed": 3,
+  "errors": 0,
+  "wins": 3,
+  "losses": 0,
+  "draws": 0,
+  "win_rate": 1.0,
+  "avg_p0_reward": 1.0,
+  "total_time_sec": 4.4
+}

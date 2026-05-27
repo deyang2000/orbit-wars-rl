@@ -1,0 +1,35 @@
+{
+  "label": "random_init",
+  "per_opponent": {
+    "random": {
+      "episodes": 50,
+      "wins": 47,
+      "losses": 3,
+      "draws": 0,
+      "win_rate": 0.94,
+      "avg_game_length": 447.4,
+      "avg_total_decisions": 5045.9,
+      "avg_expand_count": 452.3,
+      "avg_attack_count": 3.7,
+      "avg_reinforce_count": 91.2,
+      "avg_do_nothing_count": 4498.7,
+      "avg_invalid_count": 0.0,
+      "avg_invalid_rate": 0.0,
+      "avg_fallback_count": 0,
+      "avg_fallback_rate": 0.0,
+      "action_distribution": {
+        "expand": 0.0896,
+        "attack": 0.0007,
+        "reinforce": 0.0181,
+        "no_op": 0.8916,
+        "invalid": 0.0
+      },
+      "invalid_breakdown": {
+        "index_0": 224935,
+        "out_of_bounds": 0,
+        "masked": 0,
+        "no_ships": 0
+      }
+    }
+  }
+}

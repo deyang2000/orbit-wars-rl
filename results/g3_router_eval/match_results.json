@@ -1,0 +1,90 @@
+[
+  {
+    "agent_a": "g3_router",
+    "agent_b": "g3_passthrough",
+    "a_wins": 8,
+    "b_wins": 2,
+    "draws": 0,
+    "games": 10
+  },
+  {
+    "agent_a": "g3_router",
+    "agent_b": "marco_dg_v3",
+    "a_wins": 4,
+    "b_wins": 6,
+    "draws": 0,
+    "games": 10
+  },
+  {
+    "agent_a": "g3_router",
+    "agent_b": "launch_safety",
+    "a_wins": 4,
+    "b_wins": 6,
+    "draws": 0,
+    "games": 10
+  },
+  {
+    "agent_a": "g3_router",
+    "agent_b": "lb1224",
+    "a_wins": 6,
+    "b_wins": 4,
+    "draws": 0,
+    "games": 10
+  },
+  {
+    "agent_a": "g3_router",
+    "agent_b": "heuristic",
+    "a_wins": 8,
+    "b_wins": 2,
+    "draws": 0,
+    "games": 10
+  },
+  {
+    "agent_a": "g3_router",
+    "agent_b": "robust",
+    "a_wins": 7,
+    "b_wins": 3,
+    "draws": 0,
+    "games": 10
+  },
+  {
+    "agent_a": "g3_router",
+    "agent_b": "structured_baseline",
+    "a_wins": 10,
+    "b_wins": 0,
+    "draws": 0,
+    "games": 10
+  },
+  {
+    "agent_a": "g3_router",
+    "agent_b": "random",
+    "a_wins": 10,
+    "b_wins": 0,
+    "draws": 0,
+    "games": 10
+  },
+  {
+    "agent_a": "g3_passthrough",
+    "agent_b": "marco_dg_v3",
+    "a_wins": 2,
+    "b_wins": 8,
+    "draws": 0,
+    "games": 10
+  },
+  {
+    "agent_a": "g3_passthrough",
+    "agent_b": "launch_safety",
+    "a_wins": 1,
+    "b_wins": 9,
+    "draws": 0,
+    "games": 10
+  },
+  {
+    "agent_a": "g3_passthrough",
+    "agent_b": "lb1224",
+    "a_wins": 3,
+    "b_wins": 7,
+    "draws": 0,
+    "games": 10
+  }
+]

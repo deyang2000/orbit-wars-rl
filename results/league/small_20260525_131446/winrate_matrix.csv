@@ -1,0 +1,7 @@
+,domination_agent,heuristic_agent,ow_proto_agent,random,robust_agent,structured_baseline
+domination_agent,-,0.0%,0.0%,80.0%,0.0%,0.0%
+heuristic_agent,100.0%,-,40.0%,100.0%,60.0%,100.0%
+ow_proto_agent,100.0%,60.0%,-,100.0%,40.0%,60.0%
+random,20.0%,0.0%,0.0%,-,0.0%,0.0%
+robust_agent,100.0%,40.0%,60.0%,100.0%,-,100.0%
+structured_baseline,100.0%,0.0%,40.0%,100.0%,0.0%,-

@@ -1,0 +1,55 @@
+# G3 Expert-Gated Tactical Selector — Default Configuration
+#
+# All 5 experts active with full phase-specific scoring.
+# This is the baseline configuration.
+
+top_k_max: 5
+min_garrison: 3
+source_reserve_fraction: 0.10
+max_actions_per_source: 2
+
+# Expert pool (all enabled)
+experts:
+  - marco_dg_v3
+  - launch_safety
+  - lb1224
+  - heuristic
+  - robust
+
+# Phase-specific expert prior weights
+expert_priors:
+  early:
+    marco_dg_v3: 1.20
+    launch_safety: 1.10
+    lb1224: 0.60
+    heuristic: 0.30
+    robust: 0.30
+  mid:
+    marco_dg_v3: 1.00
+    launch_safety: 0.92
+    lb1224: 0.78
+    heuristic: 0.64
+    robust: 0.50
+  late:
+    marco_dg_v3: 0.50
+    launch_safety: 0.50
+    lb1224: 0.70
+    heuristic: 1.10
+    robust: 0.90
+
+# Scoring weights
+score_weights:
+  w_expert: 0.25
+  w_consensus: 0.20
+  w_target: 0.15
+  w_source_safety: 0.10
+  w_phase: 0.08
+  w_timing: 0.10
+  w_risk: 0.10
+  w_waste: 0.05
+
+# Fallback chain
+fallback_order:
+  - marco_dg_v3
+  - launch_safety
+  - heuristic

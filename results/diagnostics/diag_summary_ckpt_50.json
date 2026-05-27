@@ -1,0 +1,35 @@
+{
+  "label": "ckpt_50",
+  "per_opponent": {
+    "random": {
+      "episodes": 50,
+      "wins": 50,
+      "losses": 0,
+      "draws": 0,
+      "win_rate": 1.0,
+      "avg_game_length": 119.2,
+      "avg_total_decisions": 1115.3,
+      "avg_expand_count": 60.1,
+      "avg_attack_count": 77.1,
+      "avg_reinforce_count": 160.4,
+      "avg_do_nothing_count": 817.7,
+      "avg_invalid_count": 0.0,
+      "avg_invalid_rate": 0.0,
+      "avg_fallback_count": 0,
+      "avg_fallback_rate": 0.0,
+      "action_distribution": {
+        "expand": 0.0539,
+        "attack": 0.0692,
+        "reinforce": 0.1438,
+        "no_op": 0.7332,
+        "invalid": 0.0
+      },
+      "invalid_breakdown": {
+        "index_0": 40885,
+        "out_of_bounds": 0,
+        "masked": 0,
+        "no_ships": 0
+      }
+    }
+  }
+}

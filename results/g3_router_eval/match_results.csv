@@ -1,0 +1,12 @@
+agent_a,agent_b,a_wins,b_wins,draws,games
+g3_router,g3_passthrough,8,2,0,10
+g3_router,marco_dg_v3,4,6,0,10
+g3_router,launch_safety,4,6,0,10
+g3_router,lb1224,6,4,0,10
+g3_router,heuristic,8,2,0,10
+g3_router,robust,7,3,0,10
+g3_router,structured_baseline,10,0,0,10
+g3_router,random,10,0,0,10
+g3_passthrough,marco_dg_v3,2,8,0,10
+g3_passthrough,launch_safety,1,9,0,10
+g3_passthrough,lb1224,3,7,0,10

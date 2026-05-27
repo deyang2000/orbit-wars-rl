@@ -1,0 +1,65 @@
+{
+  "g3_passthrough": {
+    "wins": 8,
+    "losses": 32,
+    "draws": 0,
+    "invalid": 0,
+    "games": 40
+  },
+  "g3_router": {
+    "wins": 57,
+    "losses": 23,
+    "draws": 0,
+    "invalid": 0,
+    "games": 80
+  },
+  "marco_dg_v3": {
+    "wins": 14,
+    "losses": 6,
+    "draws": 0,
+    "invalid": 0,
+    "games": 20
+  },
+  "launch_safety": {
+    "wins": 15,
+    "losses": 5,
+    "draws": 0,
+    "invalid": 0,
+    "games": 20
+  },
+  "lb1224": {
+    "wins": 11,
+    "losses": 9,
+    "draws": 0,
+    "invalid": 0,
+    "games": 20
+  },
+  "heuristic": {
+    "wins": 2,
+    "losses": 8,
+    "draws": 0,
+    "invalid": 0,
+    "games": 10
+  },
+  "robust": {
+    "wins": 3,
+    "losses": 7,
+    "draws": 0,
+    "invalid": 0,
+    "games": 10
+  },
+  "structured_baseline": {
+    "wins": 0,
+    "losses": 10,
+    "draws": 0,
+    "invalid": 0,
+    "games": 10
+  },
+  "random": {
+    "wins": 0,
+    "losses": 10,
+    "draws": 0,
+    "invalid": 0,
+    "games": 10
+  }
+}

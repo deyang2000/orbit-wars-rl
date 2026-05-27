@@ -1,0 +1,32 @@
+# G3 League — Comprehensive Evaluation Config
+# 8 agents, 30 games/pair, for evaluating G3 against baselines.
+# Used by scripts/33_eval_g3_agent.sh
+#
+# Agent name convention from src/league/run_league.py _load_agent():
+#   - random_agent, structured_baseline_agent: hardcoded
+#   - zoo.X: resolves to agents.zoo.X
+#   - g3_agent: resolves to agents.g3_agent
+
+games_per_pair: 30
+
+agents:
+  - g3_agent
+  - zoo.heuristic_agent
+  - zoo.robust_agent
+  - zoo.lb1224_agent
+  - zoo.launch_safety_agent
+  - zoo.marco_dg_v3_agent
+  - structured_baseline_agent
+  - random_agent
+
+# Lean: no replay to save disk
+replay: false
+
+# Safe wrapper applied automatically by run_league
+safe_wrapper: true
+
+# Seeds for reproducibility
+seeds:
+  - 3407
+  - 42
+  - 123

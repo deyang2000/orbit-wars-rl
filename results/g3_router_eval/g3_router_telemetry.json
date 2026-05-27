@@ -1,0 +1,100 @@
+{
+  "router": {
+    "switch_count": 0,
+    "total_steps": 1,
+    "expert_distribution": {
+      "marco_dg_v3": {
+        "steps": 1,
+        "fraction": 1.0
+      },
+      "launch_safety": {
+        "steps": 0,
+        "fraction": 0.0
+      },
+      "lb1224": {
+        "steps": 0,
+        "fraction": 0.0
+      },
+      "heuristic": {
+        "steps": 0,
+        "fraction": 0.0
+      },
+      "robust": {
+        "steps": 0,
+        "fraction": 0.0
+      }
+    }
+  },
+  "override": {
+    "total_overrides": 0,
+    "by_type": {},
+    "from_expert": {},
+    "to_expert": {},
+    "total_override_actions": 0
+  },
+  "expert_stats": {
+    "marco_dg_v3": {
+      "calls": 1,
+      "errors": 0,
+      "empty": 0,
+      "total_actions": 10
+    },
+    "launch_safety": {
+      "calls": 0,
+      "errors": 0,
+      "empty": 0,
+      "total_actions": 0
+    },
+    "lb1224": {
+      "calls": 0,
+      "errors": 0,
+      "empty": 0,
+      "total_actions": 0
+    },
+    "heuristic": {
+      "calls": 0,
+      "errors": 0,
+      "empty": 0,
+      "total_actions": 0
+    },
+    "robust": {
+      "calls": 0,
+      "errors": 0,
+      "empty": 0,
+      "total_actions": 0
+    }
+  },
+  "fallback_count": 0,
+  "fallback_rate": 0.0,
+  "no_op_respected_count": 0,
+  "no_op_respected_rate": 0.0,
+  "override_count": 0,
+  "override_rate": 0.0,
+  "override_type_distribution": {},
+  "expert_empty_count": {},
+  "expert_distribution": {
+    "marco_dg_v3": {
+      "steps": 1,
+      "fraction": 1.0
+    },
+    "launch_safety": {
+      "steps": 0,
+      "fraction": 0.0
+    },
+    "lb1224": {
+      "steps": 0,
+      "fraction": 0.0
+    },
+    "heuristic": {
+      "steps": 0,
+      "fraction": 0.0
+    },
+    "robust": {
+      "steps": 0,
+      "fraction": 0.0
+    }
+  },
+  "switch_count": 0,
+  "total_calls": 1,
+  "total_actions": 10
+}

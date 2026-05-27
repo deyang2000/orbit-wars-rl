@@ -1,0 +1,56 @@
+# Comprehensive League — 18 agents
+# All available agents from zoo, selector variants, and baselines.
+games_per_pair: 20
+agents:
+  # Baselines
+  - random_agent
+  - structured_baseline_agent
+  - ppo_agent
+  # Core zoo
+  - zoo.heuristic_agent
+  - zoo.robust_agent
+  - zoo.ow_proto_agent
+  - zoo.lb1224_agent
+  - zoo.v25_agent
+  - zoo.tactical_fleet_agent
+  # Newly wrapped P0 resources (Phase 1)
+  - zoo.marco_dg_v3_agent
+  - zoo.launch_safety_agent
+  - zoo.v5_adaptive_agent
+  # Selectors
+  - selector_agent
+  - selector_v2_agent
+  # Selector ablation variants (top performers)
+  - selector_heuristic_only
+  - selector_robust_only
+  - selector_no_ow_proto
+  - selector_robust_heuristic_only
+match:
+  games_per_pair: 20
+  seeds:
+    - 42
+    - 123
+    - 456
+    - 789
+    - 1011
+    - 2022
+    - 3033
+    - 4044
+    - 5055
+    - 6066
+    - 7077
+    - 8088
+    - 9099
+    - 1111
+    - 2222
+    - 3333
+    - 4444
+    - 5555
+    - 6666
+    - 7777
+output:
+  match_results: ""
+  winrate_matrix: ""
+  elo_ratings: ""
+  league_summary: ""
+  replay_dir: ""

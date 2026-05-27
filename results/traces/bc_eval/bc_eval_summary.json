@@ -1,0 +1,13 @@
+{
+  "checkpoint": "/mnt/afs/orbit_wars/checkpoints/bc/bc_best.pt",
+  "opponent": "random",
+  "episodes": 5,
+  "completed": 5,
+  "errors": 0,
+  "wins": 5,
+  "losses": 0,
+  "draws": 0,
+  "win_rate": 1.0,
+  "avg_bc_reward": 1.0,
+  "avg_steps": 245.6
+}

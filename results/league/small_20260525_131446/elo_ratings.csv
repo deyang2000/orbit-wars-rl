@@ -1,0 +1,7 @@
+agent,elo
+robust_agent,1365.9
+heuristic_agent,1355.6
+ow_proto_agent,1275.8
+structured_baseline,1178.8
+domination_agent,1038.7
+random,985.2

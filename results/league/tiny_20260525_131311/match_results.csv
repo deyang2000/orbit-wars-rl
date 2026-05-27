@@ -1,0 +1,13 @@
+agent_a,agent_b,seed,winner,game_length,score_a,score_b,raw_invalid_a,raw_invalid_b,final_invalid_a,final_invalid_b,crashed,crash_reason,replay_path
+heuristic_agent,ow_proto_agent,42,agent_b,182,-1.0,1.0,0,0,0,124,False,,
+heuristic_agent,ow_proto_agent,456,agent_b,121,-1.0,1.0,0,0,0,32,False,,
+heuristic_agent,random,42,agent_a,176,1.0,-1.0,0,0,0,0,False,,
+heuristic_agent,random,456,agent_a,194,1.0,-1.0,0,0,0,0,False,,
+heuristic_agent,structured_baseline,42,agent_a,160,1.0,-1.0,0,0,0,0,False,,
+heuristic_agent,structured_baseline,456,agent_a,172,1.0,-1.0,0,0,0,0,False,,
+ow_proto_agent,random,42,agent_a,171,1.0,-1.0,0,0,25,0,False,,
+ow_proto_agent,random,456,agent_a,164,1.0,-1.0,0,0,29,0,False,,
+ow_proto_agent,structured_baseline,42,agent_a,147,1.0,-1.0,0,0,31,0,False,,
+ow_proto_agent,structured_baseline,456,agent_a,189,1.0,-1.0,0,0,20,0,False,,
+random,structured_baseline,42,agent_b,202,-1.0,1.0,0,0,0,0,False,,
+random,structured_baseline,456,agent_b,187,-1.0,1.0,0,0,0,0,False,,

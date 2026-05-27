@@ -1,0 +1,44 @@
+{
+  "marco_dg_v3": {
+    "wins": 0,
+    "losses": 6,
+    "draws": 0,
+    "win_rate": 0.0,
+    "total_g3_invalid": 0
+  },
+  "launch_safety": {
+    "wins": 0,
+    "losses": 6,
+    "draws": 0,
+    "win_rate": 0.0,
+    "total_g3_invalid": 0
+  },
+  "lb1224": {
+    "wins": 0,
+    "losses": 6,
+    "draws": 0,
+    "win_rate": 0.0,
+    "total_g3_invalid": 0
+  },
+  "heuristic": {
+    "wins": 0,
+    "losses": 6,
+    "draws": 0,
+    "win_rate": 0.0,
+    "total_g3_invalid": 0
+  },
+  "robust": {
+    "wins": 0,
+    "losses": 6,
+    "draws": 0,
+    "win_rate": 0.0,
+    "total_g3_invalid": 0
+  },
+  "random": {
+    "wins": 6,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "total_g3_invalid": 0
+  }
+}

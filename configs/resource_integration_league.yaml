@@ -1,0 +1,25 @@
+# Orbit Wars — Resource Integration Small League
+# Evaluates 8 agents (existing + new) with 10 games per pair.
+games_per_pair: 10
+
+agents:
+  - zoo.robust_agent
+  - zoo.heuristic_agent
+  - zoo.ow_proto_agent
+  - selector_agent
+  - zoo.lb1224_agent
+  - zoo.v25_agent
+  - zoo.tactical_fleet_agent
+  - structured_baseline_agent
+
+match:
+  games_per_pair: 10
+  seeds: [42, 123, 456, 789, 1011, 2022, 3033, 4044, 5055, 6066]
+
+output:
+  match_results: runs/resource_integration_20260526_070352/league/match_results.csv
+  winrate_matrix: runs/resource_integration_20260526_070352/league/winrate_matrix.csv
+  elo_ratings: runs/resource_integration_20260526_070352/league/elo_ratings.csv
+  invalid_action_summary: runs/resource_integration_20260526_070352/league/invalid_action_summary.csv
+  league_summary: runs/resource_integration_20260526_070352/league/league_summary.md
+  replay_dir: ""

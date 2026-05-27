@@ -1,0 +1,49 @@
+{
+  "num_transitions": 20908,
+  "num_episodes": 5,
+  "agents": [
+    "ppo",
+    "random"
+  ],
+  "agent_wins": {
+    "ppo": 5
+  },
+  "agent_games": {
+    "ppo": 5,
+    "random": 5
+  },
+  "win_rates": {
+    "random": 0.0,
+    "ppo": 1.0
+  },
+  "avg_game_length": 252.0,
+  "action_distribution": {
+    "expand": {
+      "ppo": 743
+    },
+    "attack": {
+      "ppo": 418
+    },
+    "reinforce": {
+      "ppo": 4630
+    },
+    "no_op": {
+      "ppo": 13857,
+      "random": 1260
+    },
+    "invalid": {},
+    "unknown": {}
+  },
+  "invalid_rates": {
+    "random": {
+      "total_actions": 1260,
+      "invalid_actions": 0,
+      "invalid_rate": 0.0
+    },
+    "ppo": {
+      "total_actions": 19648,
+      "invalid_actions": 0,
+      "invalid_rate": 0.0
+    }
+  }
+}

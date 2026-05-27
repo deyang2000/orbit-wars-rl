@@ -1,0 +1,6 @@
+episode,seed,opponent,outcome,p0_reward,p1_reward,steps
+0,200,structured_baseline,loss,-1.0,1.0,199
+1,201,structured_baseline,loss,-1.0,1.0,381
+2,202,structured_baseline,win,1.0,-1.0,235
+3,203,structured_baseline,loss,-1.0,1.0,203
+4,204,structured_baseline,loss,-1.0,1.0,265

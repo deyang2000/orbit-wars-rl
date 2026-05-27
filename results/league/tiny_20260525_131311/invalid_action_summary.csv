@@ -1,0 +1,5 @@
+agent,games,total_invalid_moves,avg_invalid_per_game,matches_with_invalid,invalid_match_rate
+heuristic_agent,6,0,0.00,0,0.000
+ow_proto_agent,6,261,43.50,6,1.000
+random,6,0,0.00,0,0.000
+structured_baseline,6,0,0.00,0,0.000

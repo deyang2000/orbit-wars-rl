@@ -1,0 +1,44 @@
+{
+  "total_transitions": 43562,
+  "num_trace_dirs": 3,
+  "trace_dirs": [
+    "baseline_vs_random",
+    "ppo_vs_random",
+    "random_vs_baseline"
+  ],
+  "merged_wins": {
+    "structured_baseline": 10,
+    "ppo": 5
+  },
+  "merged_games": {
+    "structured_baseline": 10,
+    "random": 15,
+    "ppo": 5
+  },
+  "merged_win_rates": {
+    "structured_baseline": 1.0,
+    "ppo": 1.0
+  },
+  "merged_action_distribution": {
+    "expand": {
+      "structured_baseline": 3986,
+      "ppo": 743
+    },
+    "attack": {
+      "structured_baseline": 327,
+      "ppo": 418
+    },
+    "reinforce": {
+      "structured_baseline": 2328,
+      "ppo": 4630
+    },
+    "no_op": {
+      "random": 2816,
+      "structured_baseline": 14041,
+      "ppo": 13857
+    },
+    "unknown": {
+      "structured_baseline": 416
+    }
+  }
+}
