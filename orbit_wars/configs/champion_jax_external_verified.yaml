@@ -1,0 +1,13 @@
+agent_module: agents.champion_jax_external_agent
+checkpoint: checkpoints/champion_external_verified/checkpoint_final.pkl
+qualification:
+  environment: kaggle_official_orbit_wars
+  opponent: robust
+  games: 512
+  seed_base: 1640000
+  episode_steps: 500
+  bilateral: true
+policy:
+  primary: heuristic_external_fallback
+  learned_checkpoint_artifact: sorted_slot_source_angle_bc_robust_heuristic_mix80ep_slots4
+  reason: verified learned JAX checkpoints remained 0% against strong zoo agents; heuristic fallback is the first externally qualified champion route.
