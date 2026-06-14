@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-05-30T07:22:27.176803",
+  "agents": [
+    "g3_router_g37_binary_board_agent.py",
+    "g3_router_g37_tri_board_agent.py",
+    "g3_router_g37_tri_candidate_agent.py"
+  ],
+  "export_dirs": [
+    "/mnt/afs/orbit_wars/results/g37_gate_export/g37_binary_board",
+    "/mnt/afs/orbit_wars/results/g37_gate_export/g37_tri_board",
+    "/mnt/afs/orbit_wars/results/g37_gate_export/g37_tri_candidate"
+  ]
+}

@@ -1,0 +1,273 @@
+"""
+Orbit Wars RL — Observation Encoder
+
+Encodes raw game observation into scalar feature vectors:
+  - self_features (11 dims): source planet attributes
+  - candidate_features (14 dims): target candidate attributes
+  - global_features (8 dims): board-level summary
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Any
+
+import numpy as np
+
+from .config import EnvConfig
+from .game_types import GameState, PlanetState, parse_observation
+
+BOARD_CENTER = (50.0, 50.0)
+ROTATION_RADIUS_LIMIT = 50.0
+SUN_RADIUS = 10.0
+PLANET_LAUNCH_RADIUS_OFFSET = 0.1
+
+
+@dataclass(slots=True)
+class DecisionContext:
+    env_index: int
+    source_id: int
+    candidate_ids: list[int]
+    candidate_mask: np.ndarray
+    ship_counts: list[int]
+    target_angles: list[float]
+
+
+@dataclass(slots=True)
+class TurnBatch:
+    self_features: np.ndarray
+    candidate_features: np.ndarray
+    global_features: np.ndarray
+    candidate_mask: np.ndarray
+    contexts: list[DecisionContext]
+    state: GameState
+
+
+def self_feature_dim() -> int:
+    return 11
+
+
+def candidate_feature_dim() -> int:
+    return 14
+
+
+def global_feature_dim() -> int:
+    return 8
+
+
+def encode_turn(
+    observation: Any,
+    env_cfg: EnvConfig,
+    *,
+    env_index: int = 0,
+) -> TurnBatch:
+    state = observation if isinstance(observation, GameState) else parse_observation(observation)
+    my_planets = sorted(
+        (planet for planet in state.planets if planet.owner == state.player),
+        key=lambda planet: planet.id,
+    )
+    if not my_planets:
+        return TurnBatch(
+            self_features=np.zeros((0, self_feature_dim()), dtype=np.float32),
+            candidate_features=np.zeros((0, env_cfg.candidate_count, candidate_feature_dim()), dtype=np.float32),
+            global_features=np.zeros((0, global_feature_dim()), dtype=np.float32),
+            candidate_mask=np.zeros((0, env_cfg.candidate_count), dtype=bool),
+            contexts=[],
+            state=state,
+        )
+
+    global_feat = build_global_features(state, env_cfg)
+    self_rows: list[np.ndarray] = []
+    candidate_rows: list[np.ndarray] = []
+    candidate_masks: list[np.ndarray] = []
+    contexts: list[DecisionContext] = []
+
+    for src in my_planets:
+        candidates = build_candidates(src, state, env_cfg)
+        cand_feat, cand_mask, ship_counts, candidate_ids, target_angles = build_candidate_features(
+            src, candidates, state, env_cfg
+        )
+        self_rows.append(build_self_features(src, state, env_cfg))
+        candidate_rows.append(cand_feat)
+        candidate_masks.append(cand_mask)
+        contexts.append(
+            DecisionContext(
+                env_index=env_index,
+                source_id=src.id,
+                candidate_ids=candidate_ids,
+                candidate_mask=cand_mask,
+                ship_counts=ship_counts,
+                target_angles=target_angles,
+            )
+        )
+
+    return TurnBatch(
+        self_features=np.asarray(self_rows, dtype=np.float32),
+        candidate_features=np.asarray(candidate_rows, dtype=np.float32),
+        global_features=np.repeat(global_feat[None, :], len(self_rows), axis=0),
+        candidate_mask=np.asarray(candidate_masks, dtype=bool),
+        contexts=contexts,
+        state=state,
+    )
+
+
+def build_candidates(src: PlanetState, state: GameState, env_cfg: EnvConfig) -> list[PlanetState]:
+    """Build candidate list using configured candidate mode (delegates to candidates.py)."""
+    from src.rl.candidates import get_candidate_builder
+
+    builder = get_candidate_builder(env_cfg.candidate_mode, max_candidates=env_cfg.candidate_count)
+    result = builder(src, state, env_cfg)
+    return list(result.candidates)
+
+
+def build_self_features(src: PlanetState, state: GameState, env_cfg: EnvConfig) -> np.ndarray:
+    my_planets = [planet for planet in state.planets if planet.owner == state.player]
+    enemy_planets = [planet for planet in state.planets if planet.owner not in {-1, state.player}]
+    return np.asarray(
+        [
+            1.0,
+            src.x / env_cfg.board_size,
+            src.y / env_cfg.board_size,
+            src.radius / 5.0,
+            min(src.ships, env_cfg.max_ships) / env_cfg.max_ships,
+            src.production / env_cfg.max_production,
+            1.0 if is_rotating_planet(src) else 0.0,
+            len(my_planets) / env_cfg.max_planets,
+            len(enemy_planets) / env_cfg.max_planets,
+            total_ships(my_planets) / (env_cfg.max_planets * env_cfg.max_ships),
+            total_ships(enemy_planets) / (env_cfg.max_planets * env_cfg.max_ships),
+        ],
+        dtype=np.float32,
+    )
+
+
+def build_candidate_features(
+    src: PlanetState,
+    candidates: list[PlanetState],
+    state: GameState,
+    env_cfg: EnvConfig,
+) -> tuple[np.ndarray, np.ndarray, list[int], list[int], list[float]]:
+    features = np.zeros((env_cfg.candidate_count, candidate_feature_dim()), dtype=np.float32)
+    candidate_mask = np.zeros((env_cfg.candidate_count,), dtype=bool)
+    ship_counts = [0] * env_cfg.candidate_count
+    candidate_ids = [-1] * env_cfg.candidate_count
+    target_angles = [0.0] * env_cfg.candidate_count
+    candidate_mask[0] = True  # index 0 is always valid (no-op)
+
+    for idx, tgt in enumerate(candidates, start=1):
+        if idx >= env_cfg.candidate_count:
+            break
+        dx = tgt.x - src.x
+        dy = tgt.y - src.y
+        angle = math.atan2(dy, dx)
+        crosses_sun = shot_crosses_sun(src, angle, tgt)
+        ships_needed = fixed_ship_count(src, tgt)
+        features[idx] = np.asarray(
+            [
+                1.0,
+                1.0 if tgt.owner == -1 else 0.0,
+                1.0 if tgt.owner == state.player else 0.0,
+                1.0 if tgt.owner not in {-1, state.player} else 0.0,
+                tgt.x / env_cfg.board_size,
+                tgt.y / env_cfg.board_size,
+                dx / env_cfg.board_size,
+                dy / env_cfg.board_size,
+                distance(src, tgt) / env_cfg.board_size,
+                min(tgt.ships, env_cfg.max_ships) / env_cfg.max_ships,
+                tgt.production / env_cfg.max_production,
+                1.0 if is_rotating_planet(tgt) else 0.0,
+                1.0 if crosses_sun else 0.0,
+                min(src.ships, env_cfg.max_ships) / env_cfg.max_ships,
+            ],
+            dtype=np.float32,
+        )
+        ship_counts[idx] = ships_needed
+        candidate_mask[idx] = ships_needed > 0 and src.ships > 0
+        candidate_ids[idx] = tgt.id
+        target_angles[idx] = angle
+
+    return features, candidate_mask, ship_counts, candidate_ids, target_angles
+
+
+def build_global_features(state: GameState, env_cfg: EnvConfig) -> np.ndarray:
+    my_planets = [planet for planet in state.planets if planet.owner == state.player]
+    enemy_planets = [planet for planet in state.planets if planet.owner not in {-1, state.player}]
+    neutral_planets = [planet for planet in state.planets if planet.owner == -1]
+    my_fleets = [fleet for fleet in state.fleets if fleet.owner == state.player]
+    enemy_fleets = [fleet for fleet in state.fleets if fleet.owner != state.player]
+    return np.asarray(
+        [
+            state.step / env_cfg.episode_steps,
+            len(my_planets) / env_cfg.max_planets,
+            len(enemy_planets) / env_cfg.max_planets,
+            len(neutral_planets) / env_cfg.max_planets,
+            total_ships(my_planets) / (env_cfg.max_planets * env_cfg.max_ships),
+            total_ships(enemy_planets) / (env_cfg.max_planets * env_cfg.max_ships),
+            sum(fleet.ships for fleet in my_fleets) / (env_cfg.max_planets * env_cfg.max_ships),
+            sum(fleet.ships for fleet in enemy_fleets) / (env_cfg.max_planets * env_cfg.max_ships),
+        ],
+        dtype=np.float32,
+    )
+
+
+def fixed_ship_count(src: PlanetState, tgt: PlanetState) -> int:
+    return max(tgt.ships + 1, 3)
+
+
+def distance(a: PlanetState, b: PlanetState) -> float:
+    return math.hypot(a.x - b.x, a.y - b.y)
+
+
+def total_ships(planets: list[PlanetState]) -> float:
+    return float(sum(planet.ships for planet in planets))
+
+
+def is_rotating_planet(planet: PlanetState) -> bool:
+    dx = planet.x - BOARD_CENTER[0]
+    dy = planet.y - BOARD_CENTER[1]
+    orbital_radius = math.hypot(dx, dy)
+    return orbital_radius + planet.radius < ROTATION_RADIUS_LIMIT
+
+
+def shot_crosses_sun(src: PlanetState, angle: float, tgt: PlanetState) -> bool:
+    start_x = src.x + math.cos(angle) * (src.radius + PLANET_LAUNCH_RADIUS_OFFSET)
+    start_y = src.y + math.sin(angle) * (src.radius + PLANET_LAUNCH_RADIUS_OFFSET)
+    return point_to_segment_distance(BOARD_CENTER, (start_x, start_y), (tgt.x, tgt.y)) < SUN_RADIUS
+
+
+def point_to_segment_distance(pt: tuple[float, float], start: tuple[float, float], end: tuple[float, float]) -> float:
+    sx, sy = start
+    ex, ey = end
+    px, py = pt
+    seg_len_sq = (sx - ex) ** 2 + (sy - ey) ** 2
+    if seg_len_sq == 0.0:
+        return math.hypot(px - sx, py - sy)
+    proj = ((px - sx) * (ex - sx) + (py - sy) * (ey - sy)) / seg_len_sq
+    proj = max(0.0, min(1.0, proj))
+    cx = sx + proj * (ex - sx)
+    cy = sy + proj * (ey - sy)
+    return math.hypot(px - cx, py - cy)
+
+
+def merge_batches(batches: list[TurnBatch]) -> TurnBatch:
+    if not batches:
+        raise ValueError("batches must not be empty")
+    has_rows = any(batch.self_features.shape[0] > 0 for batch in batches)
+    if has_rows:
+        self_rows = np.concatenate([batch.self_features for batch in batches], axis=0)
+        candidate_rows = np.concatenate([batch.candidate_features for batch in batches], axis=0)
+        global_rows = np.concatenate([batch.global_features for batch in batches], axis=0)
+        candidate_masks = np.concatenate([batch.candidate_mask for batch in batches], axis=0)
+    else:
+        self_rows = np.zeros((0, self_feature_dim()), dtype=np.float32)
+        candidate_rows = np.zeros((0, batches[0].candidate_features.shape[1], candidate_feature_dim()), dtype=np.float32)
+        global_rows = np.zeros((0, global_feature_dim()), dtype=np.float32)
+        candidate_masks = np.zeros((0, batches[0].candidate_mask.shape[1]), dtype=bool)
+    return TurnBatch(
+        self_features=self_rows,
+        candidate_features=candidate_rows,
+        global_features=global_rows,
+        candidate_mask=candidate_masks,
+        contexts=[context for batch in batches for context in batch.contexts],
+        state=batches[0].state,
+    )

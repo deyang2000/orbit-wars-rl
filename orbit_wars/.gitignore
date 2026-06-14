@@ -1,0 +1,52 @@
+# Large experimental outputs
+runs/
+results/
+checkpoints/
+*.pkl
+
+# Training data (can be regenerated from notebooks)
+data/traces/
+data/traces_archive/
+
+# Replays
+replays/
+results/league/replays/
+
+# Large parquet data in notebooks
+notebooks/replay_mining/replay_parquet/
+
+# Kaggle API credentials — DO NOT COMMIT
+.kaggle/
+.setup_kaggle.sh
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log

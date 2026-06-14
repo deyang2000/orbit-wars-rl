@@ -1,0 +1,26 @@
+# Orbit Wars — Selector v2 Evaluation League
+# 8 agents, 20 games per pair. Head-to-head v1 vs v2.
+games_per_pair: 20
+
+agents:
+  - selector_agent
+  - selector_v2_agent
+  - zoo.robust_agent
+  - zoo.heuristic_agent
+  - zoo.lb1224_agent
+  - zoo.v25_agent
+  - zoo.ow_proto_agent
+  - structured_baseline_agent
+
+match:
+  games_per_pair: 20
+  seeds: [42, 123, 456, 789, 1011, 2022, 3033, 4044, 5055, 6066, 7077, 8088, 9099, 1111, 2222, 3333, 4444, 5555, 6666, 7777]
+
+output:
+  match_results: runs/resource_integration_20260526_070352/selector_v2_eval/match_results.csv
+  winrate_matrix: runs/resource_integration_20260526_070352/selector_v2_eval/winrate_matrix.csv
+  elo_ratings: runs/resource_integration_20260526_070352/selector_v2_eval/elo_ratings.csv
+  selector_choice_distribution: runs/resource_integration_20260526_070352/selector_v2_eval/selector_choice_distribution.csv
+  validator_reject_summary: runs/resource_integration_20260526_070352/selector_v2_eval/validator_reject_summary.csv
+  selector_v2_summary: runs/resource_integration_20260526_070352/selector_v2_eval/selector_v2_summary.md
+  replay_dir: ""

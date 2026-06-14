@@ -1,0 +1,50 @@
+# G3 Ablation — No Phase Weights
+# Uniform expert priors across all phases.
+# Tests whether phase-specific weighting matters.
+
+top_k_max: 5
+min_garrison: 3
+source_reserve_fraction: 0.10
+max_actions_per_source: 2
+
+experts:
+  - marco_dg_v3
+  - launch_safety
+  - lb1224
+  - heuristic
+  - robust
+
+expert_priors:
+  early:
+    marco_dg_v3: 1.00
+    launch_safety: 0.92
+    lb1224: 0.78
+    heuristic: 0.64
+    robust: 0.50
+  mid:
+    marco_dg_v3: 1.00
+    launch_safety: 0.92
+    lb1224: 0.78
+    heuristic: 0.64
+    robust: 0.50
+  late:
+    marco_dg_v3: 1.00
+    launch_safety: 0.92
+    lb1224: 0.78
+    heuristic: 0.64
+    robust: 0.50
+
+score_weights:
+  w_expert: 0.25
+  w_consensus: 0.20
+  w_target: 0.15
+  w_source_safety: 0.10
+  w_phase: 0.08
+  w_timing: 0.10
+  w_risk: 0.10
+  w_waste: 0.05
+
+fallback_order:
+  - marco_dg_v3
+  - launch_safety
+  - heuristic

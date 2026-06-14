@@ -1,0 +1,35 @@
+# Orbit Wars — Agent League Configuration
+# Round-robin match configuration for agent zoo evaluation.
+
+# Default number of games per agent pair
+games_per_pair: 20
+
+# Agents to include in the league (import path or module name)
+agents:
+  - random_agent                    # built-in random baseline
+  - structured_baseline_agent       # our structured baseline (sigmaborov-based)
+  - zoo.ow_proto_agent              # OW-Proto (djenkivanov)
+  - zoo.structured_public_agent    # Structured Baseline (pilkwang)
+  - zoo.robust_agent                # Robust Agent (yusufmurtaza01)
+  - zoo.domination_agent            # Domination Agent (amanatar)
+  - zoo.heuristic_agent             # Heuristic Agent (zacharymaronek)
+  - zoo.omega_agent                 # OMEGA v6 ULTRA (beraterolelk)
+
+# PPO agent (only included if checkpoint exists)
+# Added automatically by the runner if the checkpoint file is found.
+
+# Match settings
+match:
+  # Each pair plays this many games
+  games_per_pair: 20
+  # Seeds to use (cycled if more games than seeds)
+  seeds: [42, 123, 456, 789, 1011, 1213, 1415, 1617, 1819, 2021,
+          2223, 2425, 2627, 2829, 3031, 3233, 3435, 3637, 3839, 4041]
+
+# Output settings
+output:
+  match_results: results/league/match_results.csv
+  winrate_matrix: results/league/winrate_matrix.csv
+  elo_ratings: results/league/elo_ratings.csv
+  league_summary: results/league/league_summary.md
+  replay_dir: results/league/replays

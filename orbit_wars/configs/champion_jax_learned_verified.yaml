@@ -1,0 +1,34 @@
+name: champion_jax_learned_verified
+kind: official_state_action_memory_distill
+checkpoint: checkpoints/champion_jax_learned_verified/checkpoint_final.pkl
+deploy_agent: agents.champion_jax_learned_verified_agent
+
+teacher_data:
+  collector: scripts/champion_collect_memdistill_official.py
+  builder: scripts/champion_build_memdistill.py
+  teacher_module: agents.zoo.heuristic_agent
+  opponent_module: agents.zoo.robust_agent
+  games: 64
+  seed_base: 1910000
+  episode_steps: 500
+  trace: data/traces/zoo_distill/memdistill_official_heuristic_vs_robust_64_1910000.jsonl
+
+evaluation:
+  official_env: kaggle_environments.make("orbit_wars")
+  fixed_seed_base: 1910000
+  bilateral_seating: true
+  anchors:
+    active_random:
+      games: 64
+      winrate: 0.671875
+    robust:
+      games: 64
+      winrate: 0.59375
+    heuristic_teacher:
+      games: 32
+      winrate: 0.0
+
+notes:
+  - This is a learned offline memory-distillation artifact, not a heuristic pass-through.
+  - Runtime deployment does not import or call agents.zoo.heuristic_agent.
+  - Generalization is limited by exact official state coverage and should be improved next with broader official H2H data and neural target decoding.

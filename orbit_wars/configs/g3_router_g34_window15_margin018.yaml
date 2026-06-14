@@ -1,0 +1,66 @@
+# G3.4 Launch-Stable Router — route_window=15, switch_margin=0.18
+# More conservative version: longer route_window and higher switch_margin
+# to further suppress excessive switching seen in G3.3 all_g32.
+
+router:
+  route_window: 15
+  switch_margin: 0.18
+
+phase_priors:
+  early:
+    launch_safety: 1.00
+    marco_dg_v3: 0.85
+    heuristic: 0.70
+    robust: 0.60
+    lb1224: 0.50
+  mid:
+    launch_safety: 1.00
+    marco_dg_v3: 0.90
+    heuristic: 0.65
+    robust: 0.60
+    lb1224: 0.55
+  late:
+    launch_safety: 1.00
+    marco_dg_v3: 0.90
+    lb1224: 0.75
+    heuristic: 0.55
+    robust: 0.55
+
+state_bonus:
+  marco_dg_v3:
+    neutral_available: 0.10
+    ship_advantage: 0.08
+  launch_safety:
+    threatened: 0.10
+    ship_disadvantage: 0.10
+    mid_phase: 0.03
+  lb1224:
+    competitive: 0.05
+    mid_late_phase: 0.03
+    late_phase: 0.05
+  heuristic:
+    ship_advantage_strong: 0.10
+    late_phase: 0.05
+  robust:
+    ship_disadvantage_strong: 0.10
+    threatened: 0.08
+
+override:
+  emergency_defense:
+    enabled: true
+    threat_ratio: 0.7
+    override_expert: launch_safety
+  clear_expansion:
+    enabled: true
+    max_neutral_distance: 40.0
+    min_my_ships: 20
+    override_experts: [marco_dg_v3, heuristic]
+  finish_attack:
+    enabled: false
+
+experts:
+  - marco_dg_v3
+  - launch_safety
+  - lb1224
+  - heuristic
+  - robust

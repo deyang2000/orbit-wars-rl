@@ -1,0 +1,32 @@
+# Phase B: Targeted Baseline League — 10 key agents
+games_per_pair: 10
+agents:
+  - random_agent
+  - structured_baseline_agent
+  - ppo_agent
+  - zoo.heuristic_agent
+  - zoo.robust_agent
+  - zoo.lb1224_agent
+  - zoo.marco_dg_v3_agent
+  - zoo.launch_safety_agent
+  - selector_agent
+  - zoo.ow_proto_agent
+match:
+  games_per_pair: 10
+  seeds:
+    - 42
+    - 123
+    - 456
+    - 789
+    - 1011
+    - 2022
+    - 3033
+    - 4044
+    - 5055
+    - 6066
+output:
+  match_results: ""
+  winrate_matrix: ""
+  elo_ratings: ""
+  league_summary: ""
+  replay_dir: ""

@@ -1,0 +1,43 @@
+# Phase E: Stage 1 PPO Training — Short Health Validation
+#
+# 1-5M env steps, 2 candidate seeds, high-frequency evaluation.
+# Goal: verify training health, no regressions, identify best seed.
+
+seed: 42
+run_name: "phase_e_stage1_seed42"
+device: "cuda:0"
+save_dir: "results/local_longrun/stage1_seed42/checkpoints"
+log_dir: "results/local_longrun/stage1_seed42/logs"
+checkpoint_every: 10
+log_every: 1
+opponent: "random"
+reward_mode: "legacy"
+alternate_player_sides: true
+bc_init: "checkpoints/bc_fixed/bc_best.pt"
+bc_init_strategy: "value_only"
+bc_value_warmup: 5
+
+env:
+  candidate_count: 8
+  candidate_mode: "old_k7"
+  episode_steps: 400
+  max_planets: 48
+  max_ships: 400.0
+
+model:
+  hidden_size: 256
+  policy_type: "mlp"
+
+ppo:
+  rollout_steps: 128
+  num_envs: 16
+  total_updates: 2000   # ~4M env steps (128 * 16 * 2000 = 4.1M)
+  epochs: 4
+  minibatch_size: 512
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  lr: 3e-4
+  max_grad_norm: 0.5

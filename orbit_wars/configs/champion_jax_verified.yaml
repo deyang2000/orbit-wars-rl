@@ -1,0 +1,54 @@
+name: champion_jax_verified
+date: 2026-06-06
+
+checkpoint: checkpoints/champion_jax_verified/checkpoint_final.pkl
+agent: agents/champion_jax_agent.py
+
+policy:
+  framework: jax
+  hidden_size: 256
+  num_slots: 1
+  action_heads:
+    - source_planet
+    - target_planet
+    - fraction_bin
+
+route:
+  successful_stage: bc_representability
+  source_traces: data/traces/zoo_distill/heuristic_vs_active_random_200.jsonl
+  trace_episodes: 200
+  expert_agent: heuristic_agent
+  opponent: active_random
+  bc_command: >
+    python -u scripts/37_train_zoo_distill.py
+    --data data/traces/zoo_distill/heuristic_vs_active_random_200.jsonl
+    --output checkpoints/champion_jax/bc_representability_heuristic_200ep
+    --epochs 20 --batch-size 256 --lr 0.001 --hidden-size 256
+  selected_checkpoint_note: >
+    Training was stopped after epoch 8 produced NaN; best checkpoint saved
+    before NaN, at epoch 7, is the verified artifact.
+
+gate_a:
+  opponent_kind: active_random
+  eval_games: 512
+  seed: 884000
+  init_winrate: 0.537109375
+  checkpoint_winrate: 0.751953125
+  delta: 0.21484375
+  p0_winrate: 0.7890625
+  p1_winrate: 0.71484375
+
+gate_b:
+  criterion: beat_current_strongest_jax_checkpoint
+  opponent_checkpoint: checkpoints/champion_jax/active_random_lr5e5_ent0_10m/checkpoint_best.pkl
+  eval_games: 512
+  seed: 887000
+  candidate_winrate: 0.61328125
+  candidate_as_p0: 0.65234375
+  candidate_as_p1: 0.57421875
+
+failed_routes:
+  - ppo_fixed_old_frozen_opponent
+  - active_random_single_seat_p0_or_p1
+  - active_random_resume_p0_shaped_lr2e-5
+  - active_random_resume_both_terminal_lr1e-5

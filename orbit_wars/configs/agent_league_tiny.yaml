@@ -1,0 +1,20 @@
+# Orbit Wars — Agent League Configuration (Tiny)
+# Minimal smoke-test league: 4 agents, 2 games per pair.
+games_per_pair: 2
+
+agents:
+  - random_agent
+  - structured_baseline_agent
+  - zoo.heuristic_agent
+  - zoo.ow_proto_agent
+
+match:
+  games_per_pair: 2
+  seeds: [42, 456]
+
+output:
+  match_results: results/league/tiny/match_results.csv
+  winrate_matrix: results/league/tiny/winrate_matrix.csv
+  elo_ratings: results/league/tiny/elo_ratings.csv
+  league_summary: results/league/tiny/league_summary.md
+  replay_dir: results/league/tiny/replays

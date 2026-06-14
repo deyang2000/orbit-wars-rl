@@ -1,0 +1,56 @@
+# Curriculum Training Config — From Scratch (No BC Init)
+# Multi-stage: easy → hard opponents, warm-start between stages
+
+seed: 42
+run_name: orbit_wars_curriculum
+device: cuda
+save_dir: checkpoints
+checkpoint_every: 50
+log_every: 5
+bc_init: ""  # FROM SCRATCH — no BC initialization
+self_play_update_interval: 20
+self_play_deterministic: false
+alternate_player_sides: true
+
+model:
+  hidden_size: 512
+  policy_type: attention
+
+ppo:
+  rollout_steps: 128
+  num_envs: 16
+  epochs: 4
+  minibatch_size: 512
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  lr: 0.0003
+  max_grad_norm: 0.5
+  total_updates: 0  # ignored — per-stage updates control this
+
+eval_opponents:
+  - random
+  - active_random
+  - structured_baseline
+  - heuristic_agent
+  - robust_agent
+
+curriculum:
+  stages:
+    - opponent: active_random
+      updates: 200
+      description: "Learn basic launching and early-game dynamics"
+    - opponent: structured_baseline
+      updates: 200
+      description: "Learn territory control against methodical opponent"
+    - opponent: heuristic_agent
+      updates: 300
+      description: "Learn competitive strategies"
+    - opponent: robust_agent
+      updates: 200
+      description: "Learn defense and counter-play"
+    - opponent: self
+      updates: 200
+      description: "Self-play refinement"

@@ -1,0 +1,18 @@
+name: champion_jax_neural_student_current
+kind: neural_target_physics_bc
+checkpoint: checkpoints/champion_jax_neural_student/official_target_bc_h_vs_r_159_lowlr/per_source_bc_best.pkl
+agent_module: agents.champion_jax_learned_agent
+env:
+  CHAMPION_LEARNED_CKPT: checkpoints/champion_jax_neural_student/official_target_bc_h_vs_r_159_lowlr/per_source_bc_best.pkl
+  CHAMPION_LEARNED_ACT_THRESHOLD: "0.75"
+holdout_seed_base: 2910000
+official_results:
+  robust_32:
+    games: 32
+    wins: 1
+    losses: 31
+    winrate: 0.03125
+    summary: results/champion_jax_neural_student/official_target_bc_h_vs_r_159_lowlr_thr075_robust32_seed2910000/robust_32_summary.json
+notes:
+  - Frozen champion_jax_learned_verified was not overwritten.
+  - This is the current best non-memory neural student, but it is not yet a champion candidate.
